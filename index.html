@@ -1,0 +1,1943 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="张新民框架财务分析研究报告静态展示页，适合 GitHub Pages 直接发布。"
+    />
+    <link rel="icon" href="data:," />
+    <title>张新民框架财务分析研究报告</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f3eee7;
+        --paper: rgba(255, 252, 249, 0.82);
+        --paper-strong: #fffaf6;
+        --ink: #181329;
+        --muted: #5f596b;
+        --soft: #8c8596;
+        --line: rgba(68, 54, 112, 0.12);
+        --line-strong: rgba(68, 54, 112, 0.24);
+        --mesh: rgba(68, 54, 112, 0.05);
+        --teal: #6d55e1;
+        --green: #1f9b74;
+        --amber: #ffd690;
+        --rose: #c95971;
+        --blue: #6d55e1;
+        --accent-soft: #f0ebff;
+        --shadow: 0 24px 62px -44px rgba(24, 18, 46, 0.38);
+        --radius: 8px;
+        --font-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 12% 0%, rgba(255, 220, 232, 0.7), transparent 24rem),
+          radial-gradient(circle at 88% 14%, rgba(225, 217, 255, 0.82), transparent 22rem),
+          linear-gradient(var(--mesh) 1px, transparent 1px),
+          linear-gradient(90deg, var(--mesh) 1px, transparent 1px),
+          linear-gradient(180deg, #fbf8f4 0%, #f3eee7 50%, #f1ebe3 100%);
+        background-size: auto, auto, 7rem 7rem, 7rem 7rem, auto;
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.68;
+        letter-spacing: 0;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: rgba(109, 85, 225, 0.38);
+        text-underline-offset: 3px;
+      }
+
+      button {
+        border: 0;
+        font: inherit;
+        letter-spacing: 0;
+      }
+
+      .page {
+        min-height: 100vh;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 430px;
+        display: grid;
+        align-items: end;
+        overflow: hidden;
+        background: #181329;
+      }
+
+      .hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.34;
+        filter: grayscale(0.08) contrast(1.02);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 86% 10%, rgba(109, 85, 225, 0.34), transparent 28rem),
+          linear-gradient(90deg, rgba(24, 19, 41, 0.92), rgba(24, 19, 41, 0.68), rgba(24, 19, 41, 0.3)),
+          linear-gradient(0deg, rgba(24, 19, 41, 0.86), rgba(24, 19, 41, 0.08));
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 64px 0 54px;
+        color: #fffaf6;
+      }
+
+      .eyebrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 4px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        color: currentColor;
+        font-size: 0.92rem;
+      }
+
+      .hero h1 {
+        max-width: 900px;
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 46px;
+        line-height: 1.14;
+        font-weight: 800;
+      }
+
+      .hero p {
+        max-width: 780px;
+        margin: 18px 0 0;
+        color: #eee9ff;
+        font-size: 18px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 252, 249, 0.78);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        width: min(1180px, calc(100% - 40px));
+        min-height: 66px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 8px;
+        background: rgba(244, 240, 255, 0.92);
+        color: var(--teal);
+        font-weight: 900;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 8px 0;
+      }
+
+      .nav-links a,
+      .action-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 7px 12px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .nav-links a:hover,
+      .action-link:hover {
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink);
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 32px 0 64px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat {
+        min-height: 112px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .stat span {
+        display: block;
+        color: var(--soft);
+        font-size: 0.86rem;
+      }
+
+      .stat strong {
+        display: block;
+        margin-top: 8px;
+        color: var(--ink);
+        font-size: 28px;
+        line-height: 1.1;
+      }
+
+      .stat em {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-style: normal;
+        font-size: 0.88rem;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .side {
+        position: sticky;
+        top: 88px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .panel,
+      .reader {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .panel h2 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+        line-height: 1.3;
+      }
+
+      .panel p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .hint-list {
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .hint-list li {
+        display: grid;
+        grid-template-columns: 8px 1fr;
+        gap: 9px;
+        margin-top: 9px;
+      }
+
+      .hint-list li::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        margin-top: 9px;
+        border-radius: 50%;
+        background: var(--teal);
+      }
+
+      .outline {
+        display: grid;
+        gap: 7px;
+        margin-top: 12px;
+      }
+
+      .outline a {
+        display: block;
+        padding: 8px 10px;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+
+      .outline a:hover {
+        background: rgba(244, 240, 255, 0.86);
+        color: var(--ink);
+      }
+
+      .outline a[data-level="H3"] {
+        padding-left: 22px;
+        font-size: 0.86rem;
+      }
+
+      .reader {
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .reader-head {
+        display: grid;
+        gap: 10px;
+        padding: 26px 30px;
+        border-bottom: 1px solid var(--line);
+        background:
+          radial-gradient(circle at top right, rgba(239, 233, 255, 0.78), transparent 22rem),
+          linear-gradient(90deg, rgba(244, 240, 255, 0.9), rgba(255, 255, 255, 0)),
+          rgba(255, 252, 249, 0.68);
+      }
+
+      .reader-head h2 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 28px;
+        line-height: 1.25;
+      }
+
+      .reader-head p {
+        max-width: 740px;
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .content {
+        padding: 18px 30px 36px;
+      }
+
+      .content h1,
+      .content h2,
+      .content h3,
+      .content h4 {
+        color: var(--ink);
+        scroll-margin-top: 96px;
+      }
+
+      .content h1 {
+        margin: 22px 0 18px;
+        font-family: var(--font-serif);
+        font-size: 34px;
+        line-height: 1.24;
+      }
+
+      .content h2 {
+        margin: 34px 0 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-family: var(--font-serif);
+        font-size: 26px;
+        line-height: 1.3;
+      }
+
+      .content h3 {
+        margin: 26px 0 10px;
+        font-size: 20px;
+        line-height: 1.35;
+      }
+
+      .content h4 {
+        margin: 22px 0 8px;
+        font-size: 17px;
+      }
+
+      .content p {
+        margin: 12px 0;
+        color: #2b2638;
+        font-size: 16px;
+      }
+
+      .content strong {
+        color: #4734a4;
+      }
+
+      .content blockquote {
+        margin: 18px 0;
+        padding: 14px 16px;
+        border-left: 4px solid var(--teal);
+        border-radius: 0 8px 8px 0;
+        background: rgba(244, 240, 255, 0.92);
+        color: #3f356d;
+      }
+
+      .content blockquote p {
+        margin: 0;
+      }
+
+      .content hr {
+        height: 1px;
+        margin: 26px 0;
+        border: 0;
+        background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+      }
+
+      .content ul,
+      .content ol {
+        margin: 12px 0 16px;
+        padding-left: 1.4rem;
+      }
+
+      .content li {
+        margin: 7px 0;
+        color: #2b2638;
+      }
+
+      .content code {
+        padding: 2px 5px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #f6f2ff;
+        color: #4734a4;
+        font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+        font-size: 0.92em;
+      }
+
+      .table-wrap {
+        width: 100%;
+        margin: 18px 0;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper-strong);
+      }
+
+      table {
+        width: 100%;
+        min-width: 640px;
+        border-collapse: collapse;
+        font-size: 0.94rem;
+      }
+
+      th,
+      td {
+        padding: 12px 13px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: rgba(244, 240, 255, 0.92);
+        color: #3f356d;
+        font-weight: 800;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .source-box {
+        margin-top: 22px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #faf6f1;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .source-box strong {
+        color: var(--ink);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .action-link {
+        background: rgba(244, 240, 255, 0.92);
+        color: #6d55e1;
+        cursor: pointer;
+      }
+
+      footer {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 26px 0 40px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .app-shell {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .app-halo,
+      .app-mesh {
+        position: fixed;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .app-halo {
+        border-radius: 999px;
+        filter: blur(36px);
+        opacity: 0.86;
+      }
+
+      .app-halo-primary {
+        top: -10rem;
+        right: 2rem;
+        width: 30rem;
+        height: 30rem;
+        background: radial-gradient(circle, rgba(109, 85, 225, 0.2) 0%, rgba(109, 85, 225, 0.04) 66%, transparent 78%);
+      }
+
+      .app-halo-secondary {
+        left: -6rem;
+        top: 18rem;
+        width: 20rem;
+        height: 20rem;
+        background: radial-gradient(circle, rgba(255, 220, 232, 0.45) 0%, rgba(255, 220, 232, 0.06) 62%, transparent 76%);
+      }
+
+      .app-mesh {
+        inset: 0;
+        opacity: 0.24;
+        background-image:
+          linear-gradient(rgba(68, 54, 112, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(68, 54, 112, 0.05) 1px, transparent 1px);
+        background-size: 7rem 7rem;
+        mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0.68), transparent 74%);
+      }
+
+      .reader-layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+        width: min(1580px, 100%);
+        margin: 0 auto;
+        padding: 28px 34px 70px;
+      }
+
+      .sidebar-shell {
+        position: sticky;
+        top: 28px;
+        width: 300px;
+        flex: 0 0 300px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .sidebar-card,
+      .nav-shell,
+      .section-shell,
+      .metric-highlight {
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .sidebar-card {
+        border: 1px solid var(--line);
+        border-radius: 32px;
+        background: rgba(255, 252, 249, 0.78);
+        box-shadow: 0 18px 48px -32px rgba(24, 18, 46, 0.22);
+      }
+
+      .sidebar-summary {
+        padding: 22px;
+      }
+
+      .sidebar-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .side-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: rgba(244, 240, 255, 0.92);
+        color: var(--teal);
+        font-weight: 900;
+      }
+
+      .sidebar-eyebrow {
+        display: block;
+        color: var(--soft);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+      }
+
+      .sidebar-title {
+        display: block;
+        margin-top: 2px;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        color: var(--soft);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .progress-meta strong {
+        color: var(--teal);
+      }
+
+      .progress-track {
+        height: 6px;
+        margin-top: 9px;
+        border-radius: 999px;
+        background: rgba(109, 85, 225, 0.1);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--teal);
+      }
+
+      .chapter-card {
+        padding: 18px;
+      }
+
+      .chapter-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .chapter-card h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 14px;
+      }
+
+      .outline-toggle {
+        display: none;
+        min-height: 34px;
+        padding: 7px 12px;
+        border: 1px solid rgba(109, 85, 225, 0.18);
+        border-radius: 999px;
+        background: rgba(244, 240, 255, 0.92);
+        color: var(--teal);
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .outline {
+        max-height: min(58vh, 680px);
+        overflow: auto;
+        padding-right: 2px;
+      }
+
+      .outline a {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 10px;
+        min-height: 40px;
+        margin-top: 8px;
+        padding: 8px 12px;
+        border: 1px solid transparent;
+        border-radius: 16px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.35;
+        text-decoration: none;
+      }
+
+      .outline a::before {
+        content: attr(data-no);
+        min-width: 28px;
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: rgba(244, 240, 255, 0.78);
+        color: var(--teal);
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .outline a:hover,
+      .outline a.active {
+        border-color: rgba(109, 85, 225, 0.18);
+        background: rgba(244, 240, 255, 0.78);
+        color: var(--ink);
+        box-shadow: 0 18px 42px -32px rgba(109, 85, 225, 0.26);
+      }
+
+      .outline a[data-level="H3"] {
+        margin-left: 22px;
+        min-height: 34px;
+        font-size: 12px;
+      }
+
+      .outline a[data-level="H3"]::before {
+        content: "";
+        min-width: 7px;
+        width: 7px;
+        height: 7px;
+        padding: 0;
+      }
+
+      .main-pane {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .nav-shell.topbar {
+        position: sticky;
+        top: 20px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 82px;
+        margin: 0 auto 26px;
+        padding: 14px 16px 14px 24px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 252, 249, 0.78);
+        box-shadow: 0 18px 48px -28px rgba(24, 18, 46, 0.28);
+      }
+
+      .nav-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        text-decoration: none;
+      }
+
+      .nav-title .brand-mark {
+        flex: 0 0 auto;
+        border-radius: 999px;
+      }
+
+      .nav-title span:last-child {
+        display: block;
+        min-width: 0;
+      }
+
+      .nav-title small {
+        display: block;
+        color: var(--soft);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+      }
+
+      .nav-title strong {
+        display: block;
+        max-width: 20rem;
+        overflow: hidden;
+        color: var(--ink);
+        font-size: 15px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .nav-tabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        overflow-x: auto;
+      }
+
+      .nav-tabs a,
+      .nav-tabs button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 9px 16px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .nav-tabs a:hover,
+      .nav-tabs button:hover,
+      .nav-tabs .active {
+        border-color: rgba(109, 85, 225, 0.18);
+        background: rgba(244, 240, 255, 0.92);
+        color: var(--teal);
+        box-shadow: inset 0 0 0 1px rgba(109, 85, 225, 0.12);
+      }
+
+      .nav-cta {
+        border-color: rgba(109, 85, 225, 0.18) !important;
+        background: rgba(244, 240, 255, 0.92) !important;
+        color: var(--teal) !important;
+      }
+
+      .boundary-note {
+        margin: 0 0 34px;
+        padding: 20px 24px;
+        border: 1px solid rgba(221, 170, 64, 0.22);
+        border-radius: 24px;
+        background: rgba(255, 246, 224, 0.9);
+        color: #7b5c12;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .report-stack {
+        display: grid;
+        gap: 26px;
+      }
+
+      .section-shell,
+      .hero-stage {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 36px;
+        background: rgba(255, 252, 249, 0.76);
+        box-shadow: 0 22px 58px -36px rgba(24, 18, 46, 0.22);
+      }
+
+      .section-shell::before,
+      .hero-stage::before,
+      .metric-highlight::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background:
+          radial-gradient(circle at top right, rgba(239, 233, 255, 0.78), transparent 22rem),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.34), transparent 72%);
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .hero-stage {
+        margin-bottom: 26px;
+        padding: 44px 38px 36px;
+      }
+
+      .section-kicker {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .section-kicker span {
+        display: inline-grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border: 1px solid rgba(109, 85, 225, 0.18);
+        border-radius: 999px;
+        background: rgba(244, 240, 255, 0.8);
+      }
+
+      .section-kicker::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(90deg, rgba(68, 54, 112, 0.16), transparent);
+      }
+
+      .hero-stage h1,
+      .report-section h2 {
+        margin: 24px 0 12px;
+        max-width: 980px;
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 38px;
+        line-height: 1.18;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+
+      .hero-stage p,
+      .section-subtitle {
+        max-width: 880px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 32px;
+      }
+
+      .metric-highlight {
+        position: relative;
+        isolation: isolate;
+        min-height: 128px;
+        padding: 22px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: rgba(255, 252, 249, 0.72);
+      }
+
+      .metric-highlight span {
+        display: block;
+        color: var(--soft);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      .metric-highlight strong {
+        display: block;
+        margin-top: 12px;
+        color: var(--ink);
+        font-size: 30px;
+        line-height: 1.1;
+      }
+
+      .metric-highlight em {
+        display: block;
+        margin-top: 12px;
+        color: var(--muted);
+        font-style: normal;
+        font-size: 13px;
+      }
+
+      .report-section {
+        padding: 44px 38px;
+        scroll-margin-top: 130px;
+      }
+
+      .report-section .content {
+        padding: 0;
+      }
+
+      .report-section .content h1 {
+        display: none;
+      }
+
+      .report-section .content h2 {
+        border-top: 0;
+      }
+
+      .report-section .content h3 {
+        margin-top: 28px;
+        color: var(--ink);
+        font-size: 20px;
+        font-weight: 900;
+      }
+
+      .report-section .content p,
+      .report-section .content li {
+        color: #3f394d;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+
+      .report-section .content blockquote {
+        border-left-color: var(--teal);
+        background: rgba(244, 240, 255, 0.72);
+      }
+
+      .report-section .source-box {
+        display: none;
+      }
+
+      .table-wrap {
+        background: rgba(255, 255, 255, 0.66);
+      }
+
+      footer.app-footer {
+        width: auto;
+        margin: 34px 0 0;
+        padding: 26px 0 0;
+      }
+
+      @media (max-width: 940px) {
+        .reader-layout {
+          display: block;
+          padding: 16px 14px 48px;
+        }
+
+        .sidebar-shell {
+          position: static;
+          width: 100%;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+          margin-bottom: 16px;
+        }
+
+        .outline {
+          max-height: 240px;
+        }
+
+        .nav-shell.topbar {
+          top: 10px;
+          min-height: auto;
+          flex-direction: column;
+          align-items: stretch;
+          border-radius: 28px;
+          padding: 14px;
+        }
+
+        .nav-title strong {
+          max-width: 100%;
+        }
+
+        .nav-tabs {
+          width: 100%;
+        }
+
+        .metric-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero-stage,
+        .report-section {
+          border-radius: 28px;
+          padding: 30px 22px;
+        }
+
+        .hero-stage h1,
+        .report-section h2 {
+          font-size: 30px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .side {
+          position: static;
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .reader-layout {
+          padding: 10px 8px 36px;
+        }
+
+        .sidebar-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar-card {
+          border-radius: 24px;
+        }
+
+        .sidebar-summary {
+          padding: 18px;
+        }
+
+        .chapter-card {
+          padding: 16px 18px;
+        }
+
+        .chapter-card-head {
+          margin-bottom: 0;
+        }
+
+        .outline-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .chapter-card .outline {
+          margin-top: 12px;
+          max-height: 260px;
+        }
+
+        .chapter-card.is-collapsed .outline {
+          display: none;
+        }
+
+        .metric-row {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .section-kicker span {
+          width: 38px;
+          height: 38px;
+        }
+
+        .hero-stage h1,
+        .report-section h2 {
+          font-size: 25px;
+          line-height: 1.24;
+        }
+
+        .report-section .content h3 {
+          font-size: 18px;
+        }
+
+        .metric-highlight {
+          min-height: 104px;
+          border-radius: 22px;
+          padding: 18px;
+        }
+
+        .hero {
+          min-height: 390px;
+        }
+
+        .hero-inner,
+        .nav,
+        .shell,
+        footer {
+          width: min(100% - 28px, 1180px);
+        }
+
+        .hero-inner {
+          padding: 50px 0 42px;
+        }
+
+        .hero h1 {
+          font-size: 32px;
+        }
+
+        .hero p {
+          font-size: 16px;
+        }
+
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 12px 0;
+        }
+
+        .nav-links {
+          width: 100%;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .side {
+          grid-template-columns: 1fr;
+        }
+
+        .reader-head,
+        .content {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .content h1 {
+          font-size: 28px;
+        }
+
+        .content h2 {
+          font-size: 22px;
+        }
+      }
+
+      @media print {
+        .hero,
+        .topbar,
+        .side,
+        .sidebar-shell,
+        .boundary-note,
+        .actions,
+        footer {
+          display: none;
+        }
+
+        body {
+          background: white;
+        }
+
+        .shell {
+          width: 100%;
+          padding: 0;
+        }
+
+        .layout {
+          display: block;
+        }
+
+        .reader {
+          border: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell page" id="top">
+      <div class="app-halo app-halo-primary"></div>
+      <div class="app-halo app-halo-secondary"></div>
+      <div class="app-mesh"></div>
+
+      <div class="reader-layout">
+        <aside class="sidebar-shell" aria-label="阅读索引">
+          <section class="sidebar-card sidebar-summary">
+            <div class="sidebar-head">
+              <span class="side-icon">◎</span>
+              <span>
+                <span class="sidebar-eyebrow">阅读索引</span>
+                <strong class="sidebar-title">九只个股</strong>
+              </span>
+            </div>
+            <div class="progress-meta">
+              <span>阅读进度</span>
+              <strong id="readProgress">0%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-meta">
+              <span>当前章节</span>
+              <strong id="currentChapter">核心判断</strong>
+            </div>
+          </section>
+
+          <section class="sidebar-card chapter-card" id="outline-panel">
+            <div class="chapter-card-head">
+              <h2>章节导航</h2>
+              <button class="outline-toggle" type="button" id="outlineToggle" aria-expanded="false">展开目录</button>
+            </div>
+            <nav class="outline" id="outline"></nav>
+          </section>
+        </aside>
+
+        <div class="main-pane">
+          <header class="nav-shell topbar" aria-label="报告导航">
+            <a class="nav-title" href="#top">
+              <span class="brand-mark">✦</span>
+              <span>
+                <small>财报质量研判</small>
+                <strong id="navReportTitle">张新民框架报告</strong>
+              </span>
+            </a>
+            <nav class="nav-tabs" aria-label="页面操作">
+              <a class="active" href="#intro">总览</a>
+              <a href="#report">研究路径、结构与竞争</a>
+              <a href="#outline-panel">目录</a>
+              <button class="nav-cta" type="button" id="printButton">打印 / PDF</button>
+            </nav>
+          </header>
+
+          <div class="boundary-note">
+            <strong>静态报告：</strong>已按 `D:\Project\行业研究工作流\行业研究工作流报告v0.4` 的阅读器结构重排。此页面只展示你提供的研究文字，不改动原项目。
+          </div>
+
+          <section class="hero-stage" id="intro">
+            <div class="section-kicker"><span>00</span></div>
+            <h1 id="heroTitle">张新民框架财务分析研究报告</h1>
+            <p id="heroLead">
+              先过会计质量闸门，再看资本结构、资产质量、利润质量与现金流质量。正文已写入静态页面，可直接用于 GitHub Pages 展示。
+            </p>
+            <div class="metric-row" aria-label="报告统计">
+              <div class="metric-highlight">
+                <span>正文字符</span>
+                <strong id="charCount">0</strong>
+                <em>自动统计</em>
+              </div>
+              <div class="metric-highlight">
+                <span>主章节</span>
+                <strong id="sectionCount">0</strong>
+                <em>按二级标题识别</em>
+              </div>
+              <div class="metric-highlight">
+                <span>阅读时间</span>
+                <strong id="readTime">1 分钟</strong>
+                <em>按中文研究报告估算</em>
+              </div>
+              <div class="metric-highlight">
+                <span>页面形态</span>
+                <strong>静态</strong>
+                <em>GitHub Pages 可展示</em>
+              </div>
+            </div>
+          </section>
+
+          <main class="report-stack" id="report"></main>
+
+          <footer class="app-footer">
+            本页面仅用于研究报告展示与排版，不构成投资建议、收益承诺或买卖指令。
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <script type="text/plain" id="report-source">
+<!--
+把你的研究报告正文粘贴在 PASTE_START 和 PASTE_END 之间。
+建议用 Markdown 标题组织层级：
+
+# 报告标题
+## 一、研究对象与核心问题
+### 1. 会计质量闸门
+- 要点一
+- 要点二
+
+也可以直接粘贴普通段落，页面会自动排版。
+-->
+
+<!-- PASTE_START -->
+# 九只个股张新民框架财报分析报告
+
+> **更新说明（2026年4月19日）**：以下分析基于各公司最新已披露财务数据整理，因年报披露进度不同，使用数据时点见每处标注。
+
+---
+
+## 一、使用数据来源一览表
+
+| 代码 | 名称 | 最新可用数据时点 | 数据性质 | 数据来源与说明 |
+|---|---|---|---|---|
+| 600219 | 南山铝业 | 2025年年报 | 年报（最终） | 2025年年报全文，2026年3月26-27日披露 |
+| 601727 | 上海电气 | 2025年年报 | 年报（最终） | 2025年年报全文，2026年3月30日披露 |
+| 300724 | 捷佳伟创 | 2025年三季度 | 季报（阶段性） | 2025年前三季度报告，全年年报尚未披露 |
+| 002230 | 科大讯飞 | 2025年业绩预告 | 预告（未经审计） | 2026年1月28日发布业绩预告，正式年报尚未披露 |
+| 688981 | 中芯国际 | 2025年年报 | 年报（最终） | 2025年年报全文，2026年3月26日披露 |
+| 000831 | 中国稀土 | 2025年三季度+预告 | 季报+预告 | 2025年前三季度+全年业绩预告，正式年报尚未披露 |
+| 300124 | 汇川技术 | 2025年三季度+预告 | 季报+预告 | 2025年前三季度+全年业绩预告，正式年报尚未披露 |
+| 300122 | 智飞生物 | 2025年三季度+预告 | 季报+预告 | 2025年前三季度+全年业绩预告，正式年报尚未披露 |
+| 300433 | 蓝思科技 | 2025年年报 | 年报（最终） | 2025年年报全文，2026年3月30日披露 |
+
+> 说明：以下分析中，数据时点均明确标注。对于仅有三季报或业绩预告的公司，相关判断存在数据不完整性，已在分析中特别说明。
+
+---
+
+## 二、会计质量闸门
+
+### 2.1 审计意见情况
+
+| 公司 | 审计意见 | 说明 |
+|---|---|---|
+| 南山铝业 | 标准无保留意见 | 审计意见无异常 |
+| 上海电气 | 标准无保留意见 | 但年报中计提减值24.2亿元，需关注 |
+| 捷佳伟创 | 三季报未经审计 | 正式年报披露后才能完成完整会计质量判断 |
+| 科大讯飞 | 业绩预告未经审计 | 预告本身不附审计意见，正式年报披露后需重新审视 |
+| 中芯国际 | 标准无保留意见 | 审计意见无异常 |
+| 中国稀土 | 三季报未经审计 | 待年报披露 |
+| 汇川技术 | 三季报未经审计 | 待年报披露 |
+| 智飞生物 | 三季报未经审计 | 待年报披露，且2025年预告巨亏百亿级别，需高度警惕 |
+| 蓝思科技 | 标准无保留意见 | 审计意见无异常 |
+
+> **张新民框架提示**：审计意见是第一道"质量闸门"。非标意见直接亮红灯。但目前已披露年报的四家公司均为标准无保留意见，会计质量"闸门"暂无明显异常（上海电气的减值计提需在深度分析中重点关注）。
+
+---
+
+## 三、核心财务数据一览表
+
+### 3.1 数据总览（单位：亿元）
+
+| 公司 | 数据时点 | 营收 | 营收增速 | 归母净利润 | 利润增速 | 扣非净利润 | 经营现金流 | 核心利润获现率 |
+|---|---|---|---|---|---|---|---|---|
+| 南山铝业 | 2025年报 | 346.20 | +3.41% | 47.36 | -1.96% | 46.10 | 74.29 | **1.57** |
+| 上海电气 | 2025年报 | 1266.79 | +9.03% | 12.06 | +60.30% | 2.01 | 105.76 | **8.77** ⚠️ |
+| 捷佳伟创 | 2025三季报 | 131.05 | +6.17% | 26.88 | +32.90% | — | — | — |
+| 科大讯飞 | 2025预告 | 未披露 | — | 7.85-9.50 | +40%-70% | 2.45-3.01 | 30+ | **3.3-3.8** ⚠️ |
+| 中芯国际 | 2025年报 | 673.23 | +16.49% | 50.41 | +36.29% | 41.24 | 200.81 | **3.98** ⚠️ |
+| 中国稀土 | 2025三季报+预告 | 未披露全年 | — | 1.43-1.85 | 扭亏 | — | 1.84 | — |
+| 汇川技术 | 2025三季报+预告 | 316.62 | +24.67% | 49.71-54.00 | +16%-26% | 预计40+ | 39.31 | — |
+| 智飞生物 | 2025三季报+预告 | 未披露全年 | 前三季增长 | -106.98至-137.26 | -630%至-780% | — | 前三季为正 | — |
+| 蓝思科技 | 2025年报 | 744.10 | +6.46% | 40.18 | +10.87% | 38.35 | 114.65 | **2.85** |
+
+> 数据来源：年报/三季报/业绩预告，详见第一章数据来源表。表中"核心利润获现率" = 经营现金流 ÷ 净利润（近似计算）。
+
+---
+
+## 四、核心风险信号梳理
+
+按张新民框架中"H.风险信号库"逐家判断：
+
+### 4.1 南山铝业（600219）——风险信号：弱
+
+| 信号类型 | 是否触发 | 具体说明 |
+|---|---|---|
+| 核心利润弱但净利润好看 | ❌ 否 | 净利润47.36亿，扣非46.1亿，核心利润结构扎实 |
+| 核心利润与经营现金背离 | ❌ 否 | 经营现金流74.29亿，获现率1.57倍，利润现金化良好 |
+| 应收增速快于收入 | ❌ 否 | 应收体量正常 |
+| 短融长投 | ❌ 否 | 资产负债率稳步下降 |
+
+**小结**：从"质量"角度，南山铝业风险信号极少，盈利质量和现金质量均较为扎实。利润小幅下降2%主要由氧化铝价格下跌所致，属于行业周期性因素，非内部经营恶化。公司年内累计现金分红比例达105%，分红慷慨。
+
+---
+
+### 4.2 上海电气（601727）——风险信号：中等偏强
+
+| 信号类型 | 是否触发 | 具体说明 |
+|---|---|---|
+| 扣非/净利润差距过大 | ✅ **强** | 归母净利润12.06亿，扣非仅2.01亿，非经常性收益贡献10亿+ |
+| 经营现金流与净利润背离 | ✅ **强** | 经营现金流105.76亿是净利润的8.8倍，异常偏高 |
+| 减值吞噬利润 | ✅ **强** | 全年计提减值24.2亿元减利 |
+| 应收账款体量较大 | ✅ **中** | 多篇分析指出应收体量偏大 |
+
+**深度解读**：净利润同比增长60%看起来亮眼，但"核心利润"质量存疑。扣非净利润仅2.01亿元（刚刚扭亏），意味着绝大多数利润来自非经常性收益。经营现金流105.76亿与净利润12.06亿的巨大差异（8.8倍获现率）需要深挖：可能是大额收回以前年度应收，也可能是资产处置现金流入，需查阅附注确认。**张氏框架核心原则**：利润必须接受现金检验，但获现率过高（>2）往往同样有问题——它可能意味着当期确认的利润被严重低估，或者大量现金来自非经营来源。结合减值24.2亿，公司的资产质量存在隐忧。
+
+---
+
+### 4.3 捷佳伟创（300724）——风险信号：需年报确认
+
+| 信号类型 | 是否触发 | 具体说明 |
+|---|---|---|
+| 数据不完整 | ✅ **限** | 目前仅三季报，全年现金流数据缺失 |
+| 机构预测2026年利润大幅下滑 | ⚠️ **预警** | 机构预测2026年净利润降至12.74亿，较2025年预计30亿+大幅下滑 |
+
+**解读**：三季报营收131.05亿、净利润26.88亿，同比+32.9%，增速较好。但光伏设备行业具有强周期性，在手订单转化为收入后，后续订单能否接续是核心问题。多家机构预测2026年利润大幅下滑，反映行业景气拐点预期。**需年报披露后确认应收、存货、现金流等核心质量指标。**
+
+---
+
+### 4.4 科大讯飞（002230）——风险信号：中等
+
+| 信号类型 | 是否触发 | 具体说明 |
+|---|---|---|
+| 扣非/净利润差距大 | ✅ **中强** | 净利润预计7.85-9.5亿，扣非仅2.45-3.01亿，非经常性收益占比约70% |
+| 经营现金流与净利润背离 | ✅ **中** | 经营现金流30亿+，是净利润3.3-3.8倍，异常偏高 |
+| 上半年亏损 | ⚠️ **关注** | 2025上半年归母净利润为负，全年靠下半年回款实现盈利 |
+
+**深度解读**：利润同比增长40%-70%听起来不错，但扣非净利润仅2.45-3.01亿，意味着大部分利润来自政府补贴等非经常性项目。"核心利润"本身并不强。销售回款270亿创历史新高是好消息，但与净利润的差距需要解释。从张氏框架看，**经营性现金流的改善是积极信号**，但利润质量（核心利润占比）仍是短板。
+
+---
+
+### 4.5 中芯国际（688981）——风险信号：中等
+
+| 信号类型 | 是否触发 | 具体说明 |
+|---|---|---|
+| 经营现金流与净利润背离 | ✅ **中** | 经营现金流200.81亿是净利润50.41亿的4倍，获现率过高 |
+| 经营现金流同比下降 | ✅ **中** | 经营现金流200.81亿，同比下降11.38% |
+| 应收账款上升 | ⚠️ **关注** | 年报分析指出应收账款在上升 |
+| ROE偏低 | ⚠️ **关注** | 加权平均ROE仅3.40% |
+
+**解读**：营收673亿同比+16.5%、净利润50.4亿同比+36.3%，增速不错。但ROE仅3.40%，**资本使用效率较低**（张氏框架中"资产质量"核心指标）。经营现金流200亿但同比下降11.38%，应收账款上升，需关注回款质量。作为晶圆制造龙头，重资产模式下高折旧导致利润偏低是行业共性，但**低ROE意味着同样的资产只创造很少的利润**，需关注未来毛利率改善空间。
+
+---
+
+### 4.6 中国稀土（000831）——风险信号：中等偏弱
+
+| 信号类型 | 是否触发 | 具体说明 |
+|---|---|---|
+| 数据不完整 | ✅ **限** | 仅三季报+预告，全年现金流数据不足 |
+| 2024年亏损 | ⚠️ **关注** | 2024年归母净利润-2.87亿 |
+| 行业周期性强 | ⚠️ **关注** | 稀土价格波动对业绩影响极大 |
+
+**解读**：2025年预计盈利1.43-1.85亿，同比扭亏，受益于稀土行业景气回暖。但业绩体量极小（不到2亿净利润），市值体量对应估值较高。行业周期性较强，盈利稳定性不足。花旗给予"中性"评级。
+
+---
+
+### 4.7 汇川技术（300124）——风险信号：弱
+
+| 信号类型 | 是否触发 | 具体说明 |
+|---|---|---|
+| 毛利率下滑 | ⚠️ **关注** | 受产品结构变化及竞争加剧影响，综合毛利率同比下降 |
+| 公允价值变动影响 | ⚠️ **关注** | 股权类投资公允价值变动影响投资收益 |
+
+**解读**：三季报营收316.62亿同比+24.67%、净利润42.54亿同比+26.84%，增速强劲。毛利率下滑是竞争加剧的信号，需持续跟踪。但总体增长态势稳健，工控龙头地位牢固。19家机构一致预期2025年全年净利润约54.74亿。经营性现金流前三季度39.31亿，与利润匹配度较好。
+
+---
+
+### 4.8 智飞生物（300122）——风险信号：**极强**（红色预警）
+
+| 信号类型 | 是否触发 | 具体说明 |
+|---|---|---|
+| 巨额亏损 | ✅ **极强** | 2025年预计亏损106.98-137.26亿元 |
+| 经营现金流恶化 | ✅ **极强** | 2024年经营现金流-44.14亿 |
+| 存货激增 | ✅ **极强** | 2025Q3存货202.46亿，较2023年底90亿增长125% |
+| 业绩断崖式下滑 | ✅ **极强** | 2024年净利润20.18亿（同比-75%），2025年直接巨亏百亿 |
+
+**深度解读**：这是九只股中风险信号最严重的一只。从张新民框架看，这是**资产质量、利润质量、现金流量质量同时崩塌**的典型案例：
+
+1. **利润质量崩塌**：从2023年净利润80.7亿，到2024年20.18亿，再到2025年巨亏超百亿，三年内从"利润牛"变"亏损王"。利润的大幅波动本身就说明利润质量不扎实。
+2. **资产质量崩塌**：存货202.46亿，主要为HPV疫苗等产品。疫苗保质期一般为3年，随着保质期临近，**巨额存货跌价准备是2025年百亿亏损的主要来源**。存货从"资产"变成了"负债"。
+3. **现金流量质量崩塌**：2024年经营现金流-44.14亿，2023年为+89.96亿，现金流从"造血"变成"大出血"。
+4. **资本结构承压**：举债"过冬"的报道出现，说明公司正在通过融资弥补经营现金流出。
+
+从张氏框架的"风险信号库"看，智飞生物同时触发了：非标/重大会计变更（存货跌价大幅计提）、核心利润与经营现金背离（2024年盈利20亿但现金流-44亿）、存货结构恶化、短融长投/现金流危机等多重信号。
+
+---
+
+### 4.9 蓝思科技（300433）——风险信号：弱
+
+| 信号类型 | 是否触发 | 具体说明 |
+|---|---|---|
+| 经营现金流>净利润 | ✅ **积极信号** | 经营现金流114.65亿，远超净利润40.18亿，获现率2.85倍，但属正常范围 |
+| 估值偏高 | ⚠️ **关注** | 美银将A股评级从"买入"降至"跑输大市"，认为估值偏高 |
+| 客户集中度高 | ⚠️ **关注** | 苹果单一客户依赖风险 |
+
+**解读**：营收744亿同比+6.46%，净利润40.18亿同比+10.87%，经营现金流114.65亿远超净利润，说明**利润的现金含量很高**，盈利质量良好。扣非净利润38.35亿（+16.71%）与净利润40.18亿差距不大，核心利润扎实。花旗将A股评级定为"中性"，主要基于估值和2026年过渡年判断。从财务质量本身看，蓝思科技较为扎实。
+
+---
+
+## 五、应用层输出
+
+### 5.1 各公司张氏框架"四维质量"速评
+
+| 公司 | 资本结构质量 | 资产质量 | 利润质量 | 现金流质量 | 集团差量 | 综合质地 |
+|---|---|---|---|---|---|---|
+| 南山铝业 | 良好，负债率下降 | 良好 | 良好（扣非占比97%） | 良好（获现率1.57） | — | **扎实** |
+| 上海电气 | 一般 | 存疑（减值24亿） | 较差（扣非仅2亿） | 存疑（获现率8.8倍） | 集团复杂 | **谨慎** |
+| 捷佳伟创 | 待年报 | 待年报 | 待年报 | 待年报 | — | 待定（暂中性） |
+| 科大讯飞 | 尚可 | 尚可 | 偏弱（扣非占比仅30%） | 改善（现金回款创新高） | 子公司讯飞医疗 | **中性偏谨慎** |
+| 中芯国际 | 重资产高折旧 | 一般（ROE仅3.4%） | 尚可（扣非占比82%） | 存疑（获现率4倍） | 集团结构复杂 | **中性** |
+| 中国稀土 | 尚可 | 一般 | 弱（扭亏但体量极小） | 待年报 | — | **偏弱** |
+| 汇川技术 | 良好 | 良好 | 良好 | 较好 | — | **良好** |
+| 智飞生物 | **危机** | **崩塌（存货202亿）** | **崩塌（巨亏百亿）** | **崩塌（2024年-44亿）** | — | **极差** |
+| 蓝思科技 | 良好 | 良好 | 良好（扣非占比95%） | 良好（获现率2.85） | — | **扎实** |
+
+---
+
+## 六、最终排序与推荐等级
+
+> **排序逻辑说明**：排序综合考虑：
+> 1. **财务质量**（按张氏框架四维质量综合判断）——权重最高
+> 2. **风险暴露程度**（按风险信号库综合评级）——权重次高
+> 3. **行业前景与机构评级**（参考，非主导）
+> 4. **数据完整性**（年报 > 三季报 > 业绩预告）
+>
+> 以下按"综合质地"从高到低排序，同等级内部再细分。最新数据截至**2026年4月19日**。
+
+| 排序 | 代码 | 名称 | 推荐等级 | 综合质地 | 最新数据时点 | 核心依据 | 主要风险提示 |
+|---|---|---|---|---|---|---|---|
+| **1** | 300124 | 汇川技术 | ★★★★☆ 推荐 | 良好 | 2025三季报+预告 | 工控龙头，营收/利润双位数增长，现金流匹配，机构一致看好 | 毛利率下滑，待年报确认 |
+| **2** | 600219 | 南山铝业 | ★★★★☆ 推荐 | 扎实 | 2025年报 | 利润现金化良好（获现率1.57），资产负债率下降，分红慷慨（105%） | 氧化铝价格波动，利润小幅下降 |
+| **3** | 300433 | 蓝思科技 | ★★★★☆ 推荐 | 扎实 | 2025年报 | 经营现金流114亿远超净利润40亿，盈利质量优异，扣非利润扎实 | 苹果单一客户依赖，A股估值偏高 |
+| **4** | 300724 | 捷佳伟创 | ★★★☆☆ 中性（待年报） | 待确认 | 2025三季报 | 三季报增速较好，利润+32.9%，在手订单充足 | 2026年利润预期大幅下滑，行业周期性强 |
+| **5** | 688981 | 中芯国际 | ★★★☆☆ 中性 | 中性 | 2025年报 | 营收+16.5%利润+36.3%，晶圆制造龙头，扣非利润增长55.9% | ROE仅3.4%，经营现金流同比下降，应收账款上升 |
+| **6** | 002230 | 科大讯飞 | ★★★☆☆ 中性偏谨慎 | 中性偏谨慎 | 2025业绩预告 | 经营现金回款270亿创新高，全年扭亏 | 扣非净利润仅2.45-3亿，非经常性收益占比过高 |
+| **7** | 601727 | 上海电气 | ★★☆☆☆ 谨慎 | 谨慎 | 2025年报 | 营收1266亿体量大，扣非扭亏 | 扣非仅2亿，减值24亿减利，应收账款大，获现率异常 |
+| **8** | 000831 | 中国稀土 | ★★☆☆☆ 谨慎 | 偏弱 | 2025三季报+预告 | 2025年扭亏，受益行业回暖 | 净利润体量极小（不足2亿），周期性强，估值偏高 |
+| **9** | 300122 | 智飞生物 | ★☆☆☆☆ **规避** | 极差 | 2025三季报+预告 | 无明显亮点 | **巨亏百亿，存货202亿，现金流崩塌，三重质量同时恶化** |
+
+---
+
+## 七、张氏框架特别提醒
+
+1. **对于"数据不完整"的公司（捷佳伟创、科大讯飞、中国稀土、汇川技术、智飞生物）**：以上判断基于三季报或业绩预告，正式年报披露后需重新评估会计质量、现金流量和附注细节。尤其是智飞生物的存货跌价、科大讯飞的非经常性收益构成，需年报附注确认。
+
+2. **"核心利润获现率"异常高的公司（上海电气8.8倍、中芯国际4.0倍、科大讯飞3.3-3.8倍）**：张氏框架强调获现率过高往往也是问题——可能意味着大量非经营现金流入或利润被严重低估，需查阅附注中的现金流量表明细项目。
+
+3. **关于智飞生物的特别警示**：这是典型的"财务状况质量"全面恶化的案例。从张氏框架看，存货激增125%到202亿、经营现金流从+90亿转为-44亿、利润从80亿到巨亏百亿——这三个方向同时崩塌，说明公司的战略执行、资产管理和利润质量都出现了根本性问题，**不宜以"困境反转"的心态去博弈**。
+
+4. **行业特性差异**：不同行业的"正常"财务结构差异很大。中芯国际的重资产模式导致ROE偏低（3.4%），这是行业共性而非个体问题；南山铝业、蓝思科技等制造业公司经营现金流普遍优于净利润，是稳健经营的体现。
+
+5. **集团差量分析**：上海电气、中芯国际、科大讯飞均存在复杂的母子公司结构，完整分析需要联读母公司报表与合并报表，判断控制性投资质量和集团资金管理模式。以上分析因篇幅限制未展开此部分。
+
+---
+
+以上分析严格遵循张新民跨书统一框架：**先过会计质量闸门 → 比率只做初筛 → 项目质量做终判 → 四维质量（资本结构、资产、利润、现金流）综合判断 → 最终落到企业质地和风险判断**。
+<!-- PASTE_END -->
+    </script>
+
+    <script>
+      const sourceNode = document.getElementById("report-source");
+      const contentNode = document.getElementById("report");
+      const outlineNode = document.getElementById("outline");
+      const outlinePanel = document.getElementById("outline-panel");
+      const outlineToggle = document.getElementById("outlineToggle");
+
+      const rawSource = sourceNode.textContent
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/\r\n/g, "\n")
+        .trim();
+
+      function escapeHtml(value) {
+        return value
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function inlineFormat(value) {
+        return escapeHtml(value)
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+      }
+
+      function slugify(value, fallback) {
+        const slug = value
+          .toLowerCase()
+          .replace(/<[^>]+>/g, "")
+          .replace(/[^\u4e00-\u9fa5a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+        return slug || fallback;
+      }
+
+      function isTableSeparator(line) {
+        return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
+      }
+
+      function splitTableRow(line) {
+        return line
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((cell) => cell.trim());
+      }
+
+      function renderTable(lines) {
+        const rows = lines.filter((line) => !isTableSeparator(line)).map(splitTableRow);
+        if (!rows.length) return "";
+        const [head, ...body] = rows;
+        return `
+          <div class="table-wrap">
+            <table>
+              <thead><tr>${head.map((cell) => `<th>${inlineFormat(cell)}</th>`).join("")}</tr></thead>
+              <tbody>
+                ${body
+                  .map((row) => `<tr>${row.map((cell) => `<td>${inlineFormat(cell)}</td>`).join("")}</tr>`)
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function isBlockStart(line) {
+        return (
+          /^#{1,4}\s+/.test(line) ||
+          /^-{3,}\s*$/.test(line) ||
+          /^>\s?/.test(line) ||
+          /^[-*]\s+/.test(line) ||
+          /^\d+\.\s+/.test(line) ||
+          (line.includes("|") && line.trim().split("|").length >= 3)
+        );
+      }
+
+      function renderMarkdown(markdown) {
+        const lines = markdown.split("\n");
+        const html = [];
+        let index = 0;
+
+        while (index < lines.length) {
+          const line = lines[index];
+
+          if (!line.trim()) {
+            index += 1;
+            continue;
+          }
+
+          if (/^-{3,}\s*$/.test(line)) {
+            html.push("<hr>");
+            index += 1;
+            continue;
+          }
+
+          const heading = line.match(/^(#{1,4})\s+(.+)$/);
+          if (heading) {
+            const level = Math.min(heading[1].length, 4);
+            const text = inlineFormat(heading[2].trim());
+            const id = slugify(heading[2], `section-${index}`);
+            html.push(`<h${level} id="${id}">${text}</h${level}>`);
+            index += 1;
+            continue;
+          }
+
+          if (line.includes("|") && lines[index + 1] && isTableSeparator(lines[index + 1])) {
+            const tableLines = [line, lines[index + 1]];
+            index += 2;
+            while (index < lines.length && lines[index].includes("|") && lines[index].trim()) {
+              tableLines.push(lines[index]);
+              index += 1;
+            }
+            html.push(renderTable(tableLines));
+            continue;
+          }
+
+          if (/^>\s?/.test(line)) {
+            const quoteLines = [];
+            while (index < lines.length && /^>\s?/.test(lines[index])) {
+              quoteLines.push(lines[index].replace(/^>\s?/, ""));
+              index += 1;
+            }
+            html.push(`<blockquote><p>${quoteLines.map(inlineFormat).join("<br>")}</p></blockquote>`);
+            continue;
+          }
+
+          if (/^[-*]\s+/.test(line)) {
+            const items = [];
+            while (index < lines.length && /^[-*]\s+/.test(lines[index])) {
+              items.push(lines[index].replace(/^[-*]\s+/, ""));
+              index += 1;
+            }
+            html.push(`<ul>${items.map((item) => `<li>${inlineFormat(item)}</li>`).join("")}</ul>`);
+            continue;
+          }
+
+          if (/^\d+\.\s+/.test(line)) {
+            const items = [];
+            while (index < lines.length && /^\d+\.\s+/.test(lines[index])) {
+              items.push(lines[index].replace(/^\d+\.\s+/, ""));
+              index += 1;
+            }
+            html.push(`<ol>${items.map((item) => `<li>${inlineFormat(item)}</li>`).join("")}</ol>`);
+            continue;
+          }
+
+          const paragraph = [];
+          while (index < lines.length && lines[index].trim() && !isBlockStart(lines[index])) {
+            paragraph.push(lines[index].trim());
+            index += 1;
+          }
+          html.push(`<p>${paragraph.map(inlineFormat).join("<br>")}</p>`);
+        }
+
+        return html.join("\n");
+      }
+
+      function nodeHtml(node) {
+        if (node.nodeType === Node.ELEMENT_NODE) return node.outerHTML;
+        return escapeHtml(node.textContent || "");
+      }
+
+      function renderReportSections(markdown) {
+        const temp = document.createElement("div");
+        temp.innerHTML = renderMarkdown(markdown);
+
+        const title = temp.querySelector("h1")?.textContent?.trim() || "张新民框架财务分析研究报告";
+        const lead =
+          temp.querySelector("blockquote p")?.textContent?.trim() ||
+          "先过会计质量闸门，再以项目质量做终判，最终落到企业质地和风险判断。";
+
+        const cards = [];
+        let current = null;
+
+        Array.from(temp.childNodes).forEach((node) => {
+          if (node.nodeType !== Node.ELEMENT_NODE) {
+            if (current && node.textContent?.trim()) current.nodes.push(node);
+            return;
+          }
+
+          if (node.matches("h1")) return;
+
+          if (node.matches("h2")) {
+            current = {
+              id: node.id || `section-${cards.length + 1}`,
+              title: node.textContent.trim(),
+              titleHtml: node.innerHTML,
+              nodes: []
+            };
+            cards.push(current);
+            return;
+          }
+
+          if (!current) return;
+          current.nodes.push(node);
+        });
+
+        const html = cards
+          .map((card, index) => {
+            const no = String(index + 1).padStart(2, "0");
+            const body = card.nodes.map(nodeHtml).join("");
+            return `
+              <section class="report-section section-shell" id="${card.id}" data-title="${escapeHtml(card.title)}">
+                <div class="section-kicker"><span>${no}</span></div>
+                <h2>${card.titleHtml}</h2>
+                <div class="content">${body}</div>
+              </section>
+            `;
+          })
+          .join("");
+
+        return { title, lead, html, sectionCount: cards.length };
+      }
+
+      function updateMeta(rendered) {
+        const headings = Array.from(contentNode.querySelectorAll(".report-section h2, .report-section h3"));
+        const h2Count = rendered.sectionCount || contentNode.querySelectorAll(".report-section").length;
+        const charCount = rawSource.replace(/\s/g, "").length;
+
+        document.title = rendered.title;
+        document.getElementById("heroTitle").textContent = rendered.title;
+        document.getElementById("navReportTitle").textContent = rendered.title;
+        document.getElementById("heroLead").textContent = rendered.lead;
+
+        document.getElementById("charCount").textContent = charCount.toLocaleString("zh-CN");
+        document.getElementById("sectionCount").textContent = String(h2Count || headings.length || 1);
+        document.getElementById("readTime").textContent = `${Math.max(1, Math.round(charCount / 520))} 分钟`;
+
+        let chapterNo = 0;
+        outlineNode.innerHTML = headings.length
+          ? headings
+              .map((heading) => {
+                if (heading.tagName === "H2") chapterNo += 1;
+                const no = heading.tagName === "H2" ? String(chapterNo).padStart(2, "0") : "";
+                return `<a href="#${heading.id || heading.closest(".report-section")?.id}" data-level="${heading.tagName}" data-no="${no}">${heading.textContent}</a>`;
+              })
+              .join("")
+          : '<a href="#intro" data-level="H2" data-no="00">报告总览</a>';
+      }
+
+      const rendered = renderReportSections(rawSource);
+      contentNode.innerHTML = rendered.html;
+      updateMeta(rendered);
+
+      function updateReadingState() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const progress = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+        document.getElementById("readProgress").textContent = `${progress}%`;
+        document.getElementById("progressFill").style.width = `${progress}%`;
+
+        const sections = Array.from(document.querySelectorAll(".report-section"));
+        const active =
+          sections
+            .slice()
+            .reverse()
+            .find((section) => section.getBoundingClientRect().top <= 180) || sections[0];
+
+        if (active) {
+          document.getElementById("currentChapter").textContent = active.dataset.title || "核心判断";
+          outlineNode.querySelectorAll("a").forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${active.id}`);
+          });
+        }
+      }
+
+      window.addEventListener("scroll", updateReadingState, { passive: true });
+      window.addEventListener("resize", updateReadingState);
+      updateReadingState();
+
+      function syncMobileOutlineState(forceCollapse = false) {
+        const isMobile = window.matchMedia("(max-width: 720px)").matches;
+        if (!isMobile) {
+          outlinePanel.classList.remove("is-collapsed");
+          outlineToggle.setAttribute("aria-expanded", "true");
+          outlineToggle.textContent = "收起目录";
+          return;
+        }
+
+        if (forceCollapse) {
+          outlinePanel.classList.add("is-collapsed");
+        }
+
+        const expanded = !outlinePanel.classList.contains("is-collapsed");
+        outlineToggle.setAttribute("aria-expanded", String(expanded));
+        outlineToggle.textContent = expanded ? "收起目录" : "展开目录";
+      }
+
+      outlineToggle.addEventListener("click", () => {
+        outlinePanel.classList.toggle("is-collapsed");
+        syncMobileOutlineState(false);
+      });
+
+      outlineNode.addEventListener("click", (event) => {
+        if (window.matchMedia("(max-width: 720px)").matches && event.target.closest("a")) {
+          outlinePanel.classList.add("is-collapsed");
+          syncMobileOutlineState(false);
+        }
+      });
+
+      window.addEventListener("resize", () => syncMobileOutlineState(false));
+      syncMobileOutlineState(true);
+
+      document.getElementById("printButton").addEventListener("click", () => window.print());
+    </script>
+  </body>
+</html>
